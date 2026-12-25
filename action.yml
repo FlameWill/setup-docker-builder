@@ -59,7 +59,6 @@ runs:
           printf 'builder=\ndriver-opts=\nkeep=false\ncache-from=\ncache-to=\n' >> "$GITHUB_OUTPUT"
         fi
 
-    # the BuildKit image the cache was saved with (a state is reused only by the BuildKit that wrote it), then the workflow's own options
     - name: Builder options
       id: options
       shell: bash
@@ -86,5 +85,4 @@ runs:
         buildkitd-config-inline: ${{ inputs.buildkitd-config-inline }}
         platforms: ${{ inputs.platforms }}
         name: ${{ steps.cache.outputs.builder || inputs.name }}
-        # a build that saves the cache keeps its builder until the job's end, when FlameWill saves it (the machine is destroyed after)
         cleanup: ${{ steps.cache.outputs.keep != 'true' && inputs.cleanup }}
